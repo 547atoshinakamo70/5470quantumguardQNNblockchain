@@ -1,0 +1,29 @@
+:root{
+  --bg:#0b0f14; --panel:#0d1117; --panel-2:#0f172a; --border:#1f2937; --muted:#94a3b8;
+  --primary:#2563eb; --primary-2:#60a5fa; --accent:#22c55e; --active:#334155;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:radial-gradient(1200px 600px at 20% 0%, #0e1627 0%, var(--bg) 50%),
+  radial-gradient(1000px 800px at 120% 120%, #0b1220 0%, var(--bg) 60%), var(--bg);
+  color:#e6edf3; font:14px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+header{padding:16px 24px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--panel-2),#0c1324)}
+.app{display:flex;min-height:calc(100vh - 57px)}
+.sidebar{width:240px;border-right:1px solid var(--border);background:var(--panel-2);padding:12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:calc(100vh - 57px)}
+.sidebar button{background:transparent;border:1px solid transparent;color:#cbd5e1;padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left}
+.sidebar button:hover{background:#111827;border-color:#172033}
+.sidebar button.active{background:var(--active);color:#fff}
+.content{flex:1;padding:24px}
+.card{background:var(--panel);border:1px solid #30363d;border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.row{display:flex;align-items:center;gap:12px}
+.progress{height:6px;background:#1f2937;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar{height:100%;width:0;background:var(--accent);transition:width .2s ease}
+button{background:var(--primary);border:none;color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer}
+button.secondary{background:#1f2937;color:#cbd5e1}
+a{color:var(--primary-2);text-decoration:none}
+input[type="text"], input[type="password"], input[type="search"], input[type="number"], textarea{
+  background:#0b1220;color:#e6edf3;border:1px solid #374151;border-radius:8px;padding:8px
+}
+.list-grid{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}

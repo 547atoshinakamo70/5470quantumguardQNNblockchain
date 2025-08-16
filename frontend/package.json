@@ -1,0 +1,28 @@
+{
+  "name": "quantum-wallet-future",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.51.23",
+    "classnames": "2.5.1",
+    "ethers": "6.13.2",
+    "zustand": "4.5.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "wouter": "3.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.11",
+    "@types/react-dom": "18.3.0",
+    "typescript": "5.5.4",
+    "vite": "5.4.8",
+    "@vitejs/plugin-react": "4.3.1",
+    "vite-plugin-pwa": "0.19.8"
+  }
+}

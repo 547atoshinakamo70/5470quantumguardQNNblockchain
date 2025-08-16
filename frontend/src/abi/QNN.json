@@ -1,0 +1,10 @@
+[
+  { "type":"function","name":"qnnValidate","stateMutability":"view",
+    "inputs":[{"name":"txData","type":"bytes"}],
+    "outputs":[{"name":"ok","type":"bool"},{"name":"score","type":"uint256"},{"name":"qout","type":"uint256"}]
+  },
+  { "type":"function","name":"verifyScore","stateMutability":"view",
+    "inputs":[{"name":"txData","type":"bytes"}],
+    "outputs":[{"name":"ok","type":"bool"},{"name":"score","type":"uint256"}]
+  }
+]

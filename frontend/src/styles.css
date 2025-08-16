@@ -1,0 +1,33 @@
+:root {
+  --bg: #050a12;
+  --panel: #0a1220;
+  --muted: #7fa0c8;
+  --txt: #e8f3ff;
+  --accent: #00c2ff;
+  --accent-2: #8a2be2;
+  --good: #27e6a6;
+  --bad: #ff5370;
+  --glow: 0 0 24px rgba(0,194,255,.35), inset 0 0 24px rgba(138,43,226,.08);
+}
+* { box-sizing: border-box }
+html,body,#root { height: 100%; background: radial-gradient(1100px 700px at 80% -100px,#0a1631 0%,#050a12 48%,#04070c 100%); color: var(--txt); font-family: Inter, system-ui, Segoe UI, Roboto, sans-serif }
+a { color: var(--txt); text-decoration: none; opacity:.9 }
+a:hover { opacity:1 }
+.app { display: grid; grid-template-columns: 260px 1fr; height: 100% }
+.sidebar { background: linear-gradient(180deg,#081225, #070d1b); border-right: 1px solid #0e1d3b; padding: 18px; box-shadow: var(--glow) }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; margin-bottom:18px }
+.brand .dot { width:10px; height:10px; border-radius:50%; background:linear-gradient(45deg,#00c2ff,#8a2be2); box-shadow:0 0 12px #00c2ff }
+.nav { display:flex; flex-direction:column; gap:10px }
+.nav a { padding:10px 12px; border-radius:10px; background:transparent; border:1px solid transparent }
+.nav a:hover { border-color:#13284f; background:#09142a }
+.content { padding: 18px; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border:1px solid #142a55; background:linear-gradient(180deg,#0b162b,#0a1322); border-radius:14px; box-shadow: var(--glow) }
+.kpis { display:grid; grid-template-columns: repeat(4, minmax(180px,1fr)); gap:12px; margin:14px 0 }
+.card { border:1px solid #142a55; background:linear-gradient(180deg,#0b162b,#101a30); border-radius:16px; padding:14px; box-shadow: var(--glow) }
+.btn { background:linear-gradient(90deg,#00c2ff,#8a2be2); color:#04101f; border:none; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:700 }
+.btn.secondary { background:#0f1c37; color:#e8f3ff; border:1px solid #1a356f }
+.input, .select { width:100%; padding:10px 12px; border-radius:12px; background:#0e1a33; border:1px solid #1a356f; color:#e8f3ff }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:12px }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px }
+.tag { display:inline-flex; padding:4px 8px; border-radius:999px; border:1px solid #1a356f; background:#0b1428; color:#a9c2e9; gap:8px; align-items:center }
+.hr { height:1px; border:0; background:linear-gradient(90deg,transparent,#17305f,transparent); margin:12px 0 }

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>SuperCore DApp</title>
+  <meta name="description" content="SuperCore DApp PWA - Web3 wallet connect, offline-ready" />
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0b0f19; color:#e6f0ff; }
+    header { padding:16px 24px; border-bottom:1px solid #172036; display:flex; align-items:center; justify-content:space-between; }
+    main { max-width:920px; margin:0 auto; padding:24px; }
+    .card { background:#10182a; border:1px solid #172036; border-radius:12px; padding:20px; margin-bottom:16px; }
+    button { background:#2b5cff; color:white; border:none; border-radius:10px; padding:12px 16px; cursor:pointer; font-weight:600; }
+    button.secondary { background:#172036; color:#cfe0ff; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .muted { color:#9db3d9; }
+  </style>
+</head>
+
+<!-- TAGLINE START -->
+<section class="card" style="margin-top:16px;">
+  <strong>5470</strong>
+  <div id="tagline" class="muted" style="margin-top:6px;"></div>
+</section>
+<!-- TAGLINE END -->
+<!-- PREVIEW START -->
+<section class="card" style="margin-top:16px;">
+  <h2>Preview</h2>
+  <div class="muted" style="margin-bottom:8px;">Static mock of the page for quick visual review.</div>
+  <a href="./preview.svg" target="_blank" rel="noopener">
+    <img src="./preview.svg" alt="DApp preview" style="width:100%; max-height:360px; object-fit:cover; border-radius:12px; border:1px solid var(--border);"/>
+  </a>
+</section>
+<!-- PREVIEW END -->
+  <header>
+    <div class="row">
+      <img src="./icon.svg" alt="logo" width="28" height="28" />
+      <strong>SuperCore DApp</strong>
+    </div>
+    <div class="row">
+      <button id="connectBtn">Conectar Wallet</button>
+      <button id="disconnectBtn" class="secondary" style="display:none;">Desconectar</button>
+    </div>
+    <nav class="row"><a href="./studio.html" class="secondary" style="text-decoration:none;padding:8px 10px;border-radius:8px">Studio</a></nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div class="muted">Estado</div>
+          <div id="status">No conectado</div>
+        </div>
+        <div>
+          <div class="muted">Red</div>
+          <div id="chain">-</div>
+        </div>
+        <div>
+          <div class="muted">Cuenta</div>
+          <div id="account" class="mono">-</div>
+        </div>
+        <div>
+          <div class="muted">Balance</div>
+          <div id="balance">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div class="muted">Firma</div>
+          <div class="muted" style="max-width:560px">Prueba a firmar un mensaje para verificar control de la cuenta (no es una transacci�n).</div>
+        </div>
+        <div class="row">
+          <button id="signBtn" class="secondary">Firmar mensaje</button>
+        </div>
+      </div>
+      <div id="sig" class="mono" style="margin-top:12px; word-break:break-all;"></div>
+    </div>
+
+    <div class="muted">Consejo: instala MetaMask si no tienes proveedor EIP-1193 disponible en el navegador.</div>
+    <div class="card">\n    <div class="row" style="justify-content:space-between;">\n      <div>\n        <div class="muted">Neurons</div>\n        <div class="muted">Lectura on-chain (placeholder)</div>\n      </div>\n      <div class="row">\n        <div id="neurons" class="mono">-</div>\n      <button id="btnBatchNeurons" class="secondary">Batch refresh</button>\n      </div>\n    </div>\n  </div>\n  <section id="tab-interchain" class="card" hidden>\n    <div class="muted">Interchain (no EVM)</div>\n    <div class="row">\n      <div id="cosmosStatus" class="mono">Cosmos wallet: not detected</div>\n      <div id="dagStatus" class="mono">DAG wallet: not detected</div>\n    </div>\n    <div class="muted">Para Cosmos (ATOM) usa Keplr; para DAG usa Stargazer. Integraremos llamadas con sus SDKs cuando lo indiques.</div>\n  </section>\n</main>
+
+  <script type="module" src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+  <script type="module" src="./contracts.js"></script>\n  <script type="module" src="./interchain.js"></script>\n<!-- PRO PANEL START -->
+<section id="pro-panel" style="margin:24px 0; border-top:1px solid #eee; padding-top:16px;">
+  <h2 data-i18n="panel.pro">Pro Panel</h2>
+  <details open>
+    <summary><strong data-i18n="panel.mining">5470 Mining (native)</strong></summary>
+    <div style="margin:8px 0; display:flex; flex-direction:column; gap:6px;">
+      <div>
+        <label data-i18n="input.nonce">Nonce</label> <input id="mining-nonce" type="number" style="width:160px;">
+        <label style="margin-left:8px;" data-i18n="input.prevhash">Prev Hash</label> <input id="mining-prevhash" placeholder="0x...32 bytes" style="width:260px;">
+      </div>
+      <div>
+        <label data-i18n="input.sigs">Signatures (hex)</label> <input id="mining-sigs" placeholder="0x..." style="width:420px;">
+      </div>
+      <div>
+        <button id="btn-mining-params" data-i18n="btn.params">Params</button>
+        <button id="btn-mining-stats" data-i18n="btn.stats">Stats</button>
+        <button id="btn-mining-register" data-i18n="btn.register">Register</button>
+        <button id="btn-mining-submit" data-i18n="btn.submit">Submit Work</button>
+        <button id="btn-mining-claim" data-i18n="btn.claim">Claim</button>
+      </div>
+      <div id="mining-output" style="margin-top:4px;color:#555;">Ready.</div>
+    </div>
+  </details>
+  <details>
+    <summary><strong data-i18n="panel.taylor">Taylor Pass (security metric)</strong></summary>
+    <div style="margin:8px 0;">
+      <button id="btn-taylor-check" class="btn" data-i18n="btn.stats">Stats</button>
+      <span>Score:</span> <span id="taylor-score">-</span>
+      <span style="margin-left:12px;">State:</span> <span id="taylor-status">-</span>
+    </div>
+  </details>
+  <details>
+    <summary><strong data-i18n="panel.deployer">Smart Contract Deployer</strong></summary>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <textarea id="deploy-abi" rows="6" placeholder='[ ... ABI ... ]'></textarea>
+      <textarea id="deploy-bytecode" rows="4" placeholder='0x...bytecode'></textarea>
+      <input id="deploy-args" placeholder='["arg1", 123] (optional JSON)'>
+      <button id="btn-deploy" data-i18n="btn.deploy">Deploy</button>
+      <pre id="deploy-output" style="white-space:pre-wrap;"></pre>
+    </div>
+  </details>
+</section>
+<script src="./mining.js"></script>
+<script src="./taylor.js"></script>
+<script src="./deployer.js"></script>
+<script src="./qnn-onchain.js"></script>
+<!-- PRO PANEL END -->
+<!-- VAULT START -->
+<section class="card" id="vault-panel">
+  <h2>Wallet Vault</h2>
+  <div class="row" style="gap:8px; align-items:flex-end; flex-wrap:wrap;">
+    <div>
+      <div class="muted">Password</div>
+      <input id="vault-pass" type="password" placeholder="••••••" style="min-width:220px;">
+    </div>
+    <div class="row" style="gap:8px;">
+      <button id="vault-create" class="secondary">Create</button>
+      <button id="vault-unlock" class="secondary">Unlock</button>
+      <button id="vault-lock" class="secondary">Lock</button>
+      <button id="vault-export" class="secondary">Export (enc)</button>
+    </div>
+  </div>
+  <div style="margin-top:12px;">
+    <details>
+      <summary><strong>New account</strong></summary>
+      <div class="row" style="gap:8px; align-items:flex-end; flex-wrap:wrap; margin-top:8px;">
+        <div>
+          <div class="muted">Label</div>
+          <input id="acc-label" placeholder="Cuenta 1" style="min-width:180px;">
+        </div>
+        <div>
+          <div class="muted">Mnemonic</div>
+          <input id="acc-mnemonic" placeholder="optional seed phrase" style="min-width:260px;">
+        </div>
+        <div>
+          <div class="muted">Private Key</div>
+          <input id="acc-pk" placeholder="0x…" style="min-width:260px;">
+        </div>
+        <div>
+          <div class="muted">Index</div>
+          <input id="acc-index" type="number" value="0" style="width:88px;">
+        </div>
+        <button id="acc-add">Add</button>
+      </div>
+    </details>
+  </div>
+  <div style="margin-top:12px;">
+    <div class="muted">Accounts</div>
+    <ul id="acc-list" style="list-style:none; padding:0; margin:8px 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px;"></ul>
+  </div>
+  <div id="vault-status" class="muted" style="margin-top:8px;">Locked</div>
+  <script src="./vault-ui.js"></script>
+</section>
+<!-- VAULT END -->
+<!-- THEME BOOT -->
+<script src="./theme.js"></script>
+<div class="fab-theme"><button id="btn-theme" class="btn btn-secondary" data-i18n="ui.theme">Theme</button></div>
+<!-- /THEME BOOT -->
+<!-- LANG BOOT -->
+<script src="./i18n/i18n.js"></script>
+<div style="position: fixed; right: 18px; bottom: 68px; z-index: 50;">
+  <select id="langSelect" class="btn btn-secondary" style="min-width: 220px;"></select>
+</div>
+<!-- /LANG BOOT -->\n<!-- NEURAL CHAT START -->
+<section class="card">
+  <h2>Neural Chat (32 Q-Neurons)</h2>
+  <div class="muted" style="margin-bottom:8px;">Ask about gas, blocks, mining, QNN, MPC, RPC, contracts, health (no secrets logged).</div>
+  <div class="grid cols-2">
+    <div>
+      <input id="chat-input" placeholder="Ask a question about the blockchain" />
+      <button id="chat-ask" class="btn btn-primary" style="margin-top:8px;">Ask</button>
+    </div>
+    <pre id="chat-output" style="min-height:160px;">Ready.</pre>
+  </div>
+</section>
+<script src="./neurons.js"></script>
+<script src="./chat.js"></script>
+<!-- NEURAL CHAT END -->
+<!-- TECH START -->
+<section class="card">
+  <h2>Technical</h2>
+  <div class="muted">Status checks and technical info (no secrets).</div>
+  <div style="margin:8px 0;">
+    <button id="btn-tech-health" class="btn">Run health checks</button>
+    <button id="btn-tech-info" class="btn">Snapshot</button>
+  </div>
+  <div class="grid cols-2">
+    <pre id="tech-health" style="min-height:120px;"></pre>
+    <pre id="tech-info" style="min-height:120px;"></pre>
+  </div>
+  <div class="muted" style="margin-top:8px;">White paper: developed by Rami Bond (visionary). Decentralized blockchain + PWA. No private keys or secrets are ever collected by this app.</div>
+</section>
+<script src="./tech.js"></script>
+<!-- TECH END -->
+<script src="./update.js"></script>
+</body>
+</html>
